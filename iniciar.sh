@@ -57,5 +57,11 @@ if [[ ! -f .deps_instaladas || "$(cat .deps_instaladas)" != "$HUELLA" ]]; then
   echo "$HUELLA" > .deps_instaladas
 fi
 
+# Evita que Streamlit pida un email la primera vez (deja el campo vacío).
+if [[ ! -f "$HOME/.streamlit/credentials.toml" ]]; then
+  mkdir -p "$HOME/.streamlit"
+  printf '[general]\nemail = ""\n' > "$HOME/.streamlit/credentials.toml"
+fi
+
 verde "Abriendo la app en http://localhost:8501  (Ctrl+C para cerrar)"
 exec .venv/bin/python -m streamlit run app.py
