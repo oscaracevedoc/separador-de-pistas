@@ -1,0 +1,8 @@
+# Motor de separación (Meta, open source). Trae PyTorch como dependencia.
+demucs>=4.1.0
+torch>=2.1
+# Interfaz web local
+streamlit>=1.35
+# Ecualización / masterización (Spotify, open source) y medición de loudness
+pedalboard>=0.9
+pyloudnorm>=0.1.1

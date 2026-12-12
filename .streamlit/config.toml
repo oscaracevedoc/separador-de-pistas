@@ -1,0 +1,7 @@
+[server]
+# Permite subir archivos WAV/FLAC grandes (en MB).
+maxUploadSize = 1000
+headless = false
+
+[browser]
+gatherUsageStats = false
