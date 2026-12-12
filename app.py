@@ -16,6 +16,8 @@ BASE = Path(__file__).resolve().parent
 CARPETA_SALIDAS = BASE / "salidas"
 
 st.set_page_config(page_title="Separador de pistas", page_icon="🎚️", layout="centered")
+st.title("🎚️ Separador de pistas")
+st.caption("Separa una canción en voz, batería, bajo y otros usando Demucs, 100% local.")
 
 
 # ---------------------------------------------------------------- dependencias
@@ -34,9 +36,12 @@ if faltan:
     )
     st.stop()
 
-import historial  # noqa: E402
-import masterizacion as mst  # noqa: E402
-import separador as sep  # noqa: E402
+with st.spinner("Cargando librerías de audio (la primera vez puede tardar 1–2 minutos)…"):
+    import historial  # noqa: E402
+    import masterizacion as mst  # noqa: E402
+    import separador as sep  # noqa: E402
+
+    dispositivo = sep.dispositivo_disponible()  # importa PyTorch
 
 
 @st.cache_resource(show_spinner=False)
@@ -154,10 +159,6 @@ def seccion_master(entrada: dict) -> None:
 
 
 # ---------------------------------------------------------------- interfaz
-st.title("🎚️ Separador de pistas")
-st.caption("Separa una canción en voz, batería, bajo y otros usando Demucs, 100% local.")
-
-dispositivo = sep.dispositivo_disponible()
 
 archivo = st.file_uploader("1. Sube o arrastra tu canción", type=["mp3", "wav", "flac"])
 
